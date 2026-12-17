@@ -1,0 +1,44 @@
+{
+  "title": "Demo Clinic - Sprint 42",
+  "meta": "Recorded against the bundled example app (synthetic data). Run: npm run example",
+  "login": "none",
+  "privacy": { "maskDates": true, "maskSelectors": [".chart"] },
+  "narration": [
+    {"id": "i1", "text": "Hi everyone. Here is a quick demo of what we built this sprint."},
+    {"id": "i2", "text": "Two features: a metrics widget on the dashboard, and instant patient search."},
+    {"id": "s1", "tag": "FEAT-101", "text": "This is the dashboard. The new widget shows today's key numbers at a glance."},
+    {"id": "s2", "tag": "FEAT-101", "text": "Hover over a metric to see its trend for the past seven days."},
+    {"id": "s3", "tag": "FEAT-202", "text": "Now patient search. The filter sits at the top of the page."},
+    {"id": "s4", "tag": "FEAT-202", "text": "As I type, the list narrows with every keystroke, with no page reload."},
+    {"id": "s5", "tag": "FEAT-202", "text": "Zooming in on the results: contact details stay hidden in the recording."},
+    {"id": "s6", "tag": "FEAT-202", "text": "Click a patient to open their summary."},
+    {"id": "r1", "text": "Both features are live on Dev. Coming next: export to CSV."},
+    {"id": "r2", "text": "Thank you for watching. Questions? Drop them in the thread."}
+  ],
+  "scenes": [
+    {"type": "card", "id": "intro", "kicker": "Demo Clinic - Sprint 42", "title": "What we built this sprint", "sub": "10 to 16 November 2026 - demo on Dev", "say": "i1"},
+    {"type": "card", "id": "whats-new", "kicker": "Two features", "title": "What's new", "say": "i2",
+     "bullets": [["Dashboard", "Metrics widget with a 7-day trend on hover"], ["Search", "Instant results as you type, click to open"]]},
+    {"type": "browser", "id": "dashboard", "title": "Dashboard widget", "url": "${APP_URL}/index.html",
+     "steps": [
+       {"say": "s1", "waitFor": ".metrics-widget"},
+       {"highlight": ".metrics-widget", "hold": 1200},
+       {"say": "s2", "clearHighlight": true, "hover": ".metric:nth-child(1)"},
+       {"hold": 1200}
+     ]},
+    {"type": "browser", "id": "search", "title": "Instant search", "url": "${APP_URL}/search.html",
+     "steps": [
+       {"say": "s3", "waitFor": "#search-input", "spotlight": "#filters"},
+       {"hold": 600},
+       {"say": "s4", "type": "#search-input", "text": "mar", "delay": 280},
+       {"hold": 500, "clearSpotlight": true},
+       {"say": "s5", "zoom": "#results", "scale": 1.5},
+       {"hold": 600, "zoomOut": true},
+       {"say": "s6", "click": "#results tbody tr:first-child"},
+       {"hold": 1500}
+     ]},
+    {"type": "card", "id": "summary", "kicker": "Done this sprint", "title": "Summary", "say": "r1",
+     "bullets": [["Dashboard", "Metrics widget with trend on hover", "Ready"], ["Search", "Instant results, click to open", "Ready"]]},
+    {"type": "card", "id": "thanks", "title": "Thank you!", "sub": "Questions? Drop them in the thread.", "say": "r2"}
+  ]
+}

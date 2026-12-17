@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo Clinic - Patients</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>Demo Clinic</b><nav><a href="index.html">Dashboard</a><a href="search.html" class="on">Patients</a></nav><span class="user">qa.demo@example.com</span></header>
+<main>
+  <h1>Patients</h1>
+  <section id="filters" class="panel">
+    <input id="search-input" type="search" placeholder="Search patients by name" autocomplete="off">
+    <span id="result-count"></span>
+  </section>
+  <table id="results">
+    <thead><tr><th>Name</th><th>Chart #</th><th>Date of birth</th><th>Phone</th><th>Next visit</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <aside id="detail" hidden></aside>
+</main>
+<script>
+// Synthetic records only.
+const people = [
+  ['Ava Martin', 'C-10421', '04/12/1988', '(555) 010-2231', 'Mon 23 Nov'],
+  ['Mark Ellis', 'C-10433', '11/02/1975', '(555) 010-7781', 'Tue 24 Nov'],
+  ['Omar Haddad', 'C-10458', '07/30/1992', '(555) 010-4410', 'Thu 26 Nov'],
+  ['Maria Lopez', 'C-10462', '01/19/1969', '(555) 010-9902', 'Fri 27 Nov'],
+  ['Liam Chen', 'C-10477', '09/05/2001', '(555) 010-3318', 'Mon 30 Nov'],
+  ['Grace Okafor', 'C-10480', '12/22/1984', '(555) 010-6650', 'Tue 1 Dec'],
+  ['Noah Patel', 'C-10495', '03/14/1996', '(555) 010-1187', 'Wed 2 Dec'],
+  ['Emma Novak', 'C-10503', '06/08/1979', '(555) 010-5524', 'Thu 3 Dec'],
+  ['Lucas Silva', 'C-10511', '10/27/1990', '(555) 010-8846', 'Fri 4 Dec'],
+  ['Sofia Rossi', 'C-10526', '02/03/1987', '(555) 010-2075', 'Mon 7 Dec'],
+];
+const body = document.querySelector('#results tbody');
+const count = document.getElementById('result-count');
+const detail = document.getElementById('detail');
+function render(q) {
+  const rows = people.filter(p => p[0].toLowerCase().includes(q.toLowerCase()));
+  body.innerHTML = rows.map(p => `<tr><td>${p[0]}</td><td class="chart">${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4]}</td></tr>`).join('');
+  count.textContent = `${rows.length} patient${rows.length === 1 ? '' : 's'}`;
+}
+document.getElementById('search-input').addEventListener('input', e => render(e.target.value));
+body.addEventListener('click', e => {
+  const tr = e.target.closest('tr');
+  if (!tr) return;
+  const p = people.find(x => x[0] === tr.cells[0].textContent);
+  detail.innerHTML = `<h2>${p[0]}</h2><p>Next visit: <b>${p[4]}</b></p><p>Phone: ${p[3]}</p><p>Recall: 6-month hygiene</p>`;
+  detail.hidden = false;
+});
+render('');
+</script>
+</body>
+</html>

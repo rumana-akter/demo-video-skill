@@ -1,0 +1,20 @@
+{
+  "name": "demo-video-skill",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Storyboard-driven demo videos: Playwright recording, offline voice-over, subtitles",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "setup": "node setup.mjs",
+    "doctor": "node demo.mjs doctor",
+    "demo": "node demo.mjs",
+    "discover": "node discover.mjs",
+    "models": "node -e \"process.exit(require('child_process').spawnSync(require('fs').existsSync('.venv/Scripts/python.exe')?'.venv/Scripts/python.exe':require('fs').existsSync('.venv/bin/python')?'.venv/bin/python':'python',['download_models.py'],{stdio:'inherit'}).status)\"",
+    "example": "node demo.mjs examples/example-storyboard.json --serve examples/example-app",
+    "example:cards": "node demo.mjs examples/example-cards-only.json"
+  },
+  "dependencies": {
+    "playwright": "1.61.0"
+  }
+}

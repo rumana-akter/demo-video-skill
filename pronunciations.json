@@ -1,0 +1,10 @@
+{
+  "_comment": "Shared pronunciation fixes, applied to every line without its own \"speak\". Whole words, case-sensitive. Add your product terms here.",
+  "UI": "U I",
+  "QA": "Q A",
+  "SSO": "S S O",
+  "CSV": "C S V",
+  "PDF": "P D F",
+  "SQL": "sequel",
+  "OAuth": "oh auth"
+}

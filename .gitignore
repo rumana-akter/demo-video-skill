@@ -1,0 +1,10 @@
+.env
+node_modules/
+.venv/
+.cache/
+models/*.onnx
+models/*.bin
+models/*.part
+out/
+discover/
+__pycache__/

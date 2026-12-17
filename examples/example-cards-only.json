@@ -1,0 +1,24 @@
+{
+  "title": "Payment Processing - Sprint 12",
+  "meta": "Cards-only demo, no app needed. Run: npm run example:cards",
+  "narration": [
+    {"id": "i1", "text": "Here is a summary of what the payments team shipped in Sprint 12."},
+    {"id": "f1", "tag": "PAY-301", "text": "Refunds now process within 24 hours instead of 3 to 5 business days."},
+    {"id": "f2", "tag": "PAY-315", "text": "The receipt email includes an itemized breakdown with tax lines."},
+    {"id": "f3", "text": "Behind the scenes, we moved the payment gateway from version 2 to version 3, which improves reliability."},
+    {"id": "r1", "text": "That is everything for Sprint 12. Next up: recurring billing support."},
+    {"id": "r2", "text": "Thank you for watching. Questions? Drop them in the thread."}
+  ],
+  "scenes": [
+    {"type": "card", "kicker": "Payments - Sprint 12", "title": "What we shipped", "sub": "4 to 15 November 2026", "say": "i1"},
+    {"type": "card", "kicker": "Faster refunds", "title": "24-hour refund processing", "say": "f1",
+     "bullets": ["Refund requests submitted before 5 PM process the same day", "Email confirmation when the refund clears", "Works for card and ACH payments"]},
+    {"type": "card", "kicker": "Better receipts", "title": "Itemized receipt emails", "say": "f2",
+     "bullets": ["Line items with quantity and unit price", "Tax breakdown by jurisdiction", "Download link for a PDF copy"]},
+    {"type": "card", "kicker": "Infrastructure", "title": "Payment gateway v3", "say": "f3",
+     "bullets": [["Uptime", "99.95% SLA, up from 99.5%"], ["Reliability", "Automatic retry on transient failures"], ["Impact", "No customer-facing changes"]]},
+    {"type": "card", "title": "Coming next", "say": "r1",
+     "bullets": [["Billing", "Recurring billing"], ["Portal", "Customer self-service payment portal"]]},
+    {"type": "card", "title": "Thank you!", "sub": "Questions? Drop them in the thread.", "say": "r2", "holdMs": 3000}
+  ]
+}

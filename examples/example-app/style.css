@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f3f5f9; color: #1d2433; }
+header { display: flex; align-items: center; gap: 32px; padding: 14px 32px; background: #0b2a4a; color: #fff; }
+header b { font-size: 20px; }
+nav a { color: #c8d6e8; text-decoration: none; margin-right: 20px; }
+nav a.on { color: #fff; border-bottom: 2px solid #ffd166; padding-bottom: 4px; }
+.user { margin-left: auto; color: #c8d6e8; }
+main { padding: 24px 32px; position: relative; }
+h1 { margin: 0 0 18px; font-size: 28px; }
+.panel { background: #fff; border-radius: 12px; padding: 18px 22px; box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 20px; }
+.metrics-widget { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 20px; }
+.metric { position: relative; background: #fff; border-radius: 12px; padding: 20px 24px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.metric span { color: #5b6578; }
+.metric strong { display: block; font-size: 40px; color: #0072c6; }
+.metric .trend { display: none; position: absolute; left: 24px; top: 100%; margin-top: 8px; background: #1d2433; color: #fff; padding: 8px 12px; border-radius: 8px; white-space: nowrap; z-index: 2; }
+.metric:hover .trend { display: block; }
+#filters { display: flex; align-items: center; gap: 18px; }
+#search-input { width: 420px; padding: 10px 14px; font-size: 17px; border: 1px solid #c3cad6; border-radius: 8px; }
+#result-count { color: #5b6578; }
+table { width: 100%; max-width: 1040px; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid #edf0f5; }
+th { background: #f8f9fc; color: #5b6578; font-weight: 600; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #f0f6fd; }
+#detail { position: absolute; right: 32px; top: 168px; width: 340px; background: #fff; border-radius: 12px; padding: 18px 22px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+#detail h2 { margin-top: 0; }
